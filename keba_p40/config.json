@@ -1,0 +1,26 @@
+{
+  "name": "KEBA P40 Wallbox Controller",
+  "version": "1.0.0",
+  "slug": "keba_p40",
+  "description": "Python-basierter Controller für KEBA P40 Wallbox mit MQTT-Integration",
+  "startup": "services",
+  "boot": "auto",
+  "arch": ["amd64", "armv7", "aarch64"],
+  "ports": {},
+  "ports_description": {},
+  "map": ["config:rw"],
+  "options": {
+    "mqtt_host": "core-mosquitto",
+    "mqtt_port": 1883,
+    "mqtt_username": "",
+    "mqtt_password": "",
+    "wallbox_ip": "192.168.1.50"
+  },
+  "schema": {
+    "mqtt_host": "str",
+    "mqtt_port": "int",
+    "mqtt_username": "str?",
+    "mqtt_password": "str?",
+    "wallbox_ip": "str"
+  }
+}

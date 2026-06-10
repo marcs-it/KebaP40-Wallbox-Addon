@@ -1,0 +1,11 @@
+{
+  "wallbox_ip": "192.168.178.75",
+  "wallbox_id": "35462188",
+  "username": "admin",
+  "password": "fgJQjpmwZFpA",
+  "mqtt_host": "core-mosquitto",
+  "mqtt_port": 1883,
+  "mqtt_user": "mqttuser",
+  "mqtt_pass": "lebjfC09",
+  "poll_interval": 5
+}
