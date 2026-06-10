@@ -4,10 +4,11 @@ import json
 class MQTTPublisher:
     def __init__(self, cfg):
         self.cfg = cfg
-        self.client = mqtt.Client()
+        #self.client = mqtt.Client()
+        self.client = mqtt.Client(client_id="keba_wallbox_addon")
 
         # Optional: Auth
-        if cfg["mqtt_user"]:
+        if cfg.get("mqtt_user"):
             self.client.username_pw_set(cfg["mqtt_user"], cfg["mqtt_pass"])
 
         # Callbacks
@@ -18,6 +19,10 @@ class MQTTPublisher:
         self.kw_callback = None
         self.lmgmt_select_callback = None
 
+        # Logging / Debug
+        self.client.on_connect = lambda c, u, f, rc: print("MQTT connected:", rc)
+        self.client.on_disconnect = lambda c, u, rc: print("MQTT disconnected:", rc)
+        
         # Global dispatcher
         self.client.on_message = self._on_message
 

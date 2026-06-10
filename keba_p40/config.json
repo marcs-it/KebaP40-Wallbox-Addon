@@ -6,21 +6,33 @@
   "startup": "services",
   "boot": "auto",
   "arch": ["amd64", "armv7", "aarch64"],
-  "ports": {},
-  "ports_description": {},
   "map": ["config:rw"],
+
   "options": {
     "mqtt_host": "core-mosquitto",
     "mqtt_port": 1883,
     "mqtt_username": "",
     "mqtt_password": "",
-    "wallbox_ip": "192.168.1.50"
+
+    "wallbox_ip": "192.168.1.50",
+    "wallbox_id": "",
+    "wallbox_username": "",
+    "wallbox_password": "",
+
+    "poll_interval": 5
   },
+
   "schema": {
     "mqtt_host": "str",
     "mqtt_port": "int",
     "mqtt_username": "str?",
     "mqtt_password": "str?",
-    "wallbox_ip": "str"
+
+    "wallbox_ip": "str",
+    "wallbox_id": "str",
+    "wallbox_username": "str",
+    "wallbox_password": "str",
+
+    "poll_interval": "int"
   }
 }

@@ -11,6 +11,11 @@ class KebaAPI:
     def __init__(self, cfg, status_callback=None):
         self.cfg = cfg
         self.status = status_callback
+        # Validierung
+        required = ["wallbox_ip", "wallbox_id", "username", "password"]
+        for key in required:
+            if not cfg.get(key):
+                raise ValueError(f"Missing required config value: {key}")
         self.base = f"https://{cfg['wallbox_ip']}:8443/v2"
         self.access_token = None
         self.refresh_token = None
