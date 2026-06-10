@@ -144,6 +144,29 @@ def on_lmgmt_kw(client, userdata, msg):
 mqtt.client.subscribe("wallbox/lmgmt/set_number/charging_power_kw")
 mqtt.client.message_callback_add("wallbox/lmgmt/set_number/charging_power_kw", on_lmgmt_kw)
 
+def on_start_charging(client, userdata, msg):
+    log_status("Starting charging…")
+    api.start_charging(wallbox_id)
+
+def on_stop_charging(client, userdata, msg):
+    log_status("Stopping charging…")
+    api.stop_charging(wallbox_id)
+
+def on_availability(client, userdata, msg):
+    raw = msg.payload.decode().lower()
+    available = raw in ["on", "true", "1"]
+    log_status(f"Setting availability to {available}")
+    api.set_availability(wallbox_id, available)
+
+# Start/Stop Charging
+mqtt.client.subscribe("wallbox/command/start_charging")
+mqtt.client.message_callback_add("wallbox/command/start_charging", on_start_charging)
+mqtt.client.subscribe("wallbox/command/stop_charging")
+mqtt.client.message_callback_add("wallbox/command/stop_charging", on_stop_charging)
+# Availability
+mqtt.client.subscribe("wallbox/command/availability")
+mqtt.client.message_callback_add("wallbox/command/availability", on_availability)
+
 mqtt.publish_select(
     "Phase Toggle Source",
     "connector_phase_source",
@@ -168,6 +191,10 @@ mqtt.publish_number("PV Minimum Share", "pv_min_share",
 mqtt.publish_number("PV Delay", "pv_delay",
                     "wallbox/lmgmt/set_number/pv_delay", 1, 600, 1, "s")
 
+mqtt.publish_button("Start Charging", "start_charging", "wallbox/command/start_charging")
+mqtt.publish_button("Stop Charging", "stop_charging", "wallbox/command/stop_charging")
+mqtt.publish_switch("Wallbox Availability", "availability", "wallbox/command/availability")
+
 # -----------------------------
 # MAIN LOOP
 # -----------------------------
@@ -180,6 +207,9 @@ while True:
         state = safe_get(f"wallboxes/{wallbox_id}/state", {})
         operating_state = state.get("state", "UNKNOWN")
         mqtt.publish_sensor("Wallbox Operating State", "operating_state", "", operating_state)
+        # Availability Sync
+        availability_state = "ON" if operating_state != "UNAVAILABLE" else "OFF"
+        mqtt.client.publish("wallbox/availability/state", availability_state, retain=True)
 
         # 1.1 Metering
         box = safe_get(f"wallboxes/{wallbox_id}", {})

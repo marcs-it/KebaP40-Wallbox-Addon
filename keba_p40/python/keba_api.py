@@ -160,6 +160,54 @@ class KebaAPI:
         self.log("Phase toggle response:", r.text)
         return r.status_code == 200
 
+    def start_charging(self, wallbox_id):
+        url = f"{self.base}/wallboxes/{wallbox_id}/start-charging"
+        headers = {"Authorization": f"Bearer {self.access_token}"}
+
+        r = self._request("POST", url, json={}, headers=headers)
+
+        if r.status_code == 401:
+            self.refresh()
+            headers = {"Authorization": f"Bearer {self.access_token}"}
+            r = self._request("POST", url, json={}, headers=headers)
+
+        self.log("Start charging response:", r.text)
+        return r.status_code == 200
+
+    def stop_charging(self, wallbox_id):
+        url = f"{self.base}/wallboxes/{wallbox_id}/stop-charging"
+        headers = {"Authorization": f"Bearer {self.access_token}"}
+
+        r = self._request("POST", url, json={}, headers=headers)
+
+        if r.status_code == 401:
+            self.refresh()
+            headers = {"Authorization": f"Bearer {self.access_token}"}
+            r = self._request("POST", url, json={}, headers=headers)
+
+        self.log("Stop charging response:", r.text)
+        return r.status_code == 200
+
+    def set_availability(self, wallbox_id, available: bool):
+        url = f"{self.base}/wallboxes/{wallbox_id}/change-availability"
+        headers = {
+            "Authorization": f"Bearer {self.access_token}",
+            "Content-Type": "application/json"
+        }
+        payload = {"available": "true" if available else "false"}
+
+        r = self._request("POST", url, json=payload, headers=headers)
+
+        if r.status_code == 401:
+            self.refresh()
+            headers = {"Authorization": f"Bearer {self.access_token}",
+                       "Content-Type": "application/json"}
+            r = self._request("POST", url, json=payload, headers=headers)
+
+        self.log("Availability response:", r.text)
+        return r.status_code == 200
+
+
     def set_price(self, price):
         url = f"{self.base}/configs/system/"
         headers = {"Authorization": f"Bearer {self.access_token}"}
