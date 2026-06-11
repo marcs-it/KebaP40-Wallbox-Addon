@@ -2,3 +2,80 @@
 Home Assistant Add-on for KEBA Wallbox P40 communication and MQTT integration.
 
 ## unter http://wallbox-ip einloggen und serialnumber finden
+# 📦 Installation
+
+## 🔖 Release  
+Die aktuelle stabile Version findest du im Add-on Store, nachdem du das Repository hinzugefügt hast.
+
+---
+
+## 🚀 Repository automatisch hinzufügen  
+Klicke auf den folgenden Button, dann auf **Open link**, anschließend auf **Hinzufügen**:
+
+> *(Home Assistant zeigt automatisch den Dialog zum Hinzufügen des Repositories an.)*
+
+---
+
+## 🛠 Repository manuell hinzufügen
+
+1. Öffne **Einstellungen → Add-ons → Add-on Store**  
+2. Klicke oben rechts auf die **drei Punkte (⋮)**  
+3. Wähle **Repositories**  
+4. Füge folgende URL ein: https://github.com/marcs-it/KebaP40-Wallbox-Addon
+
+5. Klicke auf **Hinzufügen**  
+6. Lade die Seite neu  
+7. Suche nach **KEBA P40 Wallbox Add-on**  
+8. Klicke auf **Installieren**
+
+---
+
+## ⚙️ Konfiguration
+
+Bevor du das Add-on startest, benötigst du folgende Informationen:
+
+### 🔑 1. Wallbox IP-Adresse  
+Die IP deiner KEBA‑Wallbox im lokalen Netzwerk, z. B.: http://wallbox-ip
+
+3. Einloggen  
+4. Seriennummer steht im Dashboard oder unter **Informationen / System**
+
+### 🔐 3. Benutzername & Passwort  
+Das sind die Login‑Daten für das KEBA‑Webinterface.
+
+### 📨 4. MQTT‑Zugangsdaten  
+Falls du Mosquitto im Home Assistant nutzt:
+
+- Host: `core-mosquitto`
+- Port: `1883`
+- Benutzer/Passwort: dein MQTT‑User
+
+---
+
+## ▶️ Starten
+
+1. Konfiguration speichern  
+2. Add-on starten  
+3. Logs prüfen  
+4. Home Assistant lädt automatisch alle Sensoren, Schalter und Buttons über MQTT Discovery
+
+---
+
+## 🧪 Funktionen nach Installation
+
+Nach erfolgreicher Installation stehen dir u. a. folgende Funktionen zur Verfügung:
+
+- Start/Stop Charging  
+- Availability (ON/OFF)  
+- Phasenumschaltung (1/3 Phasen)  
+- PV‑Optimierung  
+- Fast Charging  
+- Charging Power (kW)  
+- Max/Min Current  
+- Session‑Daten  
+- PV‑Status  
+- Temperatur, Spannung, Strom pro Phase  
+- uvm.
+
+
+
