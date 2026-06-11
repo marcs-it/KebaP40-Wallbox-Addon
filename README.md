@@ -36,6 +36,12 @@ Bevor du das Add-on startest, benötigst du folgende Informationen:
 ### 🔑 1. Wallbox IP-Adresse  
 Die IP deiner KEBA‑Wallbox im lokalen Netzwerk, z. B.: http://wallbox-ip
 
+
+### 🔢 2. Seriennummer der Wallbox  
+Diese findest du im Webinterface der Wallbox:
+
+1. Browser öffnen  
+2. Aufrufen: http://wallbox-ip
 3. Einloggen  
 4. Seriennummer steht im Dashboard oder unter **Informationen / System**
 
