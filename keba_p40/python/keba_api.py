@@ -240,6 +240,38 @@ class KebaAPI:
 
     def get_lmgmt(self, prop):
         return self.get(f"configs/lmgmt/{prop}")
+    
+    def reboot_wallbox(self, wallbox_id):
+        # Neuer globaler System-Reboot-Endpunkt
+        url = f"{self.base}/systems/reboot"
+        headers = {"Authorization": f"Bearer {self.access_token}"}
+
+        r = self._request("POST", url, json={}, headers=headers)
+
+        # Token abgelaufen?
+        if r.status_code == 401:
+            self.refresh()
+            headers = {"Authorization": f"Bearer {self.access_token}"}
+            r = self._request("POST", url, json={}, headers=headers)
+
+        # KEBA gibt 202 ACCEPTED zurück → also OK
+        self.log("System reboot response:", r.text)
+        return r.status_code in [200, 202]
+
+    def unlock_wallbox(self, wallbox_id):
+        url = f"{self.base}/wallboxes/{wallbox_id}/unlock"
+        headers = {"Authorization": f"Bearer {self.access_token}"}
+
+        r = self._request("POST", url, json={}, headers=headers)
+
+        if r.status_code == 401:
+            self.refresh()
+            headers = {"Authorization": f"Bearer {self.access_token}"}
+            r = self._request("POST", url, json={}, headers=headers)
+
+        self.log("Unlock response:", r.text)
+        return r.status_code == 200
+
 
     # ---------------------------------------------------------
     # LOGGING

@@ -14,7 +14,7 @@
     "mqtt_username": "",
     "mqtt_password": "",
 
-    "wallbox_ip": "192.168.1.50",
+    "wallbox_ip": "192.168.30.4",
     "wallbox_id": "",
     "wallbox_username": "",
     "wallbox_password": "",

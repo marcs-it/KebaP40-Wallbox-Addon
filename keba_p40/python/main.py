@@ -158,6 +158,25 @@ def on_availability(client, userdata, msg):
     log_status(f"Setting availability to {available}")
     api.set_availability(wallbox_id, available)
 
+def on_reboot(client, userdata, msg):
+    log_status("Rebooting Wallbox…")
+    ok = api.reboot_wallbox(wallbox_id)
+    if ok:
+        log_status("Wallbox reboot command sent successfully")
+    else:
+        log_status("Wallbox reboot failed")
+def on_unlock(client, userdata, msg):
+    log_status("Unlocking Wallbox…")
+    ok = api.unlock_wallbox(wallbox_id)
+    if ok:
+        log_status("Wallbox unlock command sent successfully")
+    else:
+        log_status("Wallbox unlock failed")
+        
+mqtt.client.subscribe("wallbox/command/reboot")
+mqtt.client.message_callback_add("wallbox/command/reboot", on_reboot)
+mqtt.client.subscribe("wallbox/command/unlock")
+mqtt.client.message_callback_add("wallbox/command/unlock", on_unlock)
 # Start/Stop Charging
 mqtt.client.subscribe("wallbox/command/start_charging")
 mqtt.client.message_callback_add("wallbox/command/start_charging", on_start_charging)
