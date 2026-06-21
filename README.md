@@ -21,6 +21,7 @@ Klicke auf den folgenden Button, dann auf **Open link**, anschließend auf **Hin
 2. Klicke oben rechts auf die **drei Punkte (⋮)**  
 3. Wähle **Repositories**  
 4. Füge folgende URL ein: https://github.com/marcs-it/KebaP40-Wallbox-Addon
+   bzw. bei private repository bei mir GitHub in haos app einfügen via -> https://ghp_xxxxxxx@github.com/marcs-it/KebaP40-Wallbox-Addon
 
 5. Klicke auf **Hinzufügen**  
 6. Lade die Seite neu  
@@ -43,7 +44,7 @@ Diese findest du im Webinterface der Wallbox:
 1. Browser öffnen  
 2. Aufrufen: http://wallbox-ip
 3. Einloggen  
-4. Seriennummer steht im Dashboard oder unter **Informationen / System**
+4. Seriennummer steht im Dashboard oder unter **Overview / System**
 
 ### 🔐 3. Benutzername & Passwort  
 Das sind die Login‑Daten für das KEBA‑Webinterface.
