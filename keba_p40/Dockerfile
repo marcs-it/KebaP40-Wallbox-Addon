@@ -1,13 +1,19 @@
-ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base-python:3.11
+ARG BUILD_FROM=ghcr.io/home-assistant/base:latest
 FROM $BUILD_FROM
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Python installieren
+RUN apk add --no-cache python3 py3-pip
 
+# Python requirements installieren
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Python Code kopieren
 COPY python/ /app/
 
+# Startscript
 COPY run.sh /run.sh
 RUN chmod a+x /run.sh
 
