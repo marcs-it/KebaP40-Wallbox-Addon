@@ -3,6 +3,7 @@
   "version": "1.0.3",
   "slug": "keba_p40",
   "description": "Python-basierter Controller für KEBA P40 Wallbox mit MQTT-Integration",
+  "url": "https://github.com/marcs-it/KebaP40-Wallbox-Addon/",
   "startup": "services",
   "boot": "auto",
   "init": false,

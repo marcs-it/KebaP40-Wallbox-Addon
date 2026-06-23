@@ -44,7 +44,7 @@ Diese findest du im Webinterface der Wallbox:
 1. Browser öffnen  
 2. Aufrufen: http://wallbox-ip
 3. Einloggen  
-4. Seriennummer steht im Dashboard oder unter **Overview / System**
+4. Seriennummer/WallboxID steht im Dashboard oder unter **Overview / System**
 
 ### 🔐 3. Benutzername & Passwort  
 Das sind die Login‑Daten für das KEBA‑Webinterface.
