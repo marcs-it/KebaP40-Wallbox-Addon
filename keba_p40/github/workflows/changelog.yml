@@ -1,0 +1,46 @@
+name: Auto Changelog
+
+on:
+  push:
+    paths:
+      - 'keba_p40/config.json'
+      - 'keba_p40/**'
+      - 'Dockerfile'
+      - 'run.sh'
+      - 'requirements.txt'
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read version from config.json
+        id: version
+        run: |
+          VERSION=$(jq -r '.version' keba_p40/config.json)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Generate versioned changelog file
+        uses: orhun/git-cliff-action@v2
+        with:
+          config: |
+            [changelog]
+            header = "## Version {{ version }}"
+            body = """
+            ### Changes
+            {{ commits }}
+            """
+          args: |
+            --tag v${{ steps.version.outputs.version }} \
+            --output CHANGELOG/${{ steps.version.outputs.version }}.md
+
+      - name: Commit changelog
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add CHANGELOG/
+          git commit -m "Add changelog for version ${{ steps.version.outputs.version }}" || echo "No changes"
+          git push
