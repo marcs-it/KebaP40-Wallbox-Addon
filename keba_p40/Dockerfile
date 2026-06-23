@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/amd64-addon-base:latest
+FROM ghcr.io/home-assistant/base:latest
 
 WORKDIR /app
 
