@@ -3,6 +3,7 @@ Home Assistant Add-on for KEBA Wallbox P40 communication and MQTT integration.
 
 ![Supports aarch64 Architecture](https://img.shields.io/badge/aarch64-Supported-blue)
 ![Supports amd64 Architecture](https://img.shields.io/badge/amd64-Supported-blue)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-yellow)](https://buymeacoffee.com/marcsit)
 
 ## About
 Dieses Add-on stellt eine stabile und performante Kommunikationsschicht zwischen Home Assistant, 

@@ -1,6 +1,9 @@
 # KebaP40-Wallbox-Addon
 Home Assistant Add-on for KEBA Wallbox P40 communication and MQTT integration.
 
+## Support the Project
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-yellow)](https://buymeacoffee.com/marcsit)
+
 # 📦 Installation
 
 ## 🔖 Release  
