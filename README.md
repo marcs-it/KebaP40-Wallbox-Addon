@@ -9,11 +9,10 @@ Die aktuelle stabile Version findest du im Add-on Store, nachdem du das Reposito
 ---
 
 ## 🚀 Repository automatisch hinzufügen  
-Klicke auf den folgenden Button, dann auf **Open link**, anschließend auf **Hinzufügen**:
+Klicke auf den Button, um das Repository direkt in Home Assistant hinzuzufügen:
 
-> *(Home Assistant zeigt automatisch den Dialog zum Hinzufügen des Repositories an.)*
+[![Open your Home Assistant instance and add this repository.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon/?repository_url=https://github.com/marcs-it/KebaP40-Wallbox-Addon)
 
----
 
 ## 🛠 Repository manuell hinzufügen
 
