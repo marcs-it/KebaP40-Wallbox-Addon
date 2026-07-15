@@ -1,10 +1,1 @@
-## [1.0.4] - 2026-06-23
-
-### Added
-- Neue MQTT-Optionen
-
-### Changed
-- Polling verbessert
-
-### Fixed
-- Crash bei s6-overlay behoben
+## [1.0.6] - 2026-07-15
