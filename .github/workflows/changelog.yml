@@ -18,9 +18,15 @@ jobs:
 
       - name: Install git-cliff
         run: |
-          curl -sSL https://github.com/orhun/git-cliff/releases/latest/download/git-cliff-x86_64-unknown-linux-musl \
-            -o /usr/local/bin/git-cliff
+          VERSION=$(curl -s https://api.github.com/repos/orhun/git-cliff/releases/latest | jq -r '.tag_name')
+          ASSET_URL=$(curl -s https://api.github.com/repos/orhun/git-cliff/releases/latest \
+            | jq -r '.assets[] | select(.name | endswith("x86_64-unknown-linux-musl")) | .browser_download_url')
+
+          echo "Downloading git-cliff $VERSION from $ASSET_URL"
+
+          curl -sSL "$ASSET_URL" -o /usr/local/bin/git-cliff
           chmod +x /usr/local/bin/git-cliff
+
 
       - name: Read version from config.json
         id: version
