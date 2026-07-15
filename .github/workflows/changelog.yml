@@ -16,25 +16,20 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install git-cliff
+        run: |
+          curl -sSL https://github.com/orhun/git-cliff/releases/latest/download/git-cliff-x86_64-unknown-linux-musl.tar.gz \
+            | tar -xz -C /usr/local/bin
+
       - name: Read version from config.json
         id: version
         run: |
           VERSION=$(jq -r '.version' keba_p40/config.json)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
-      - name: Generate changelog & release notes
-        id: cliff
-        uses: orhun/git-cliff-action@v2
-        with:
-          config: |
-            [changelog]
-            header = "## v{{ version }}"
-            body = """
-            ### Changes
-            {{ commits }}
-            """
-          args: |
-            --tag v${{ steps.version.outputs.version }} \
+      - name: Generate changelog
+        run: |
+          git cliff --tag v${{ steps.version.outputs.version }} \
             --output keba_p40/CHANGELOG.md
 
       - name: Commit changelog
