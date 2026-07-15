@@ -18,8 +18,8 @@ jobs:
 
       - name: Install git-cliff
         run: |
-          curl -sSL https://github.com/orhun/git-cliff/releases/latest/download/git-cliff-x86_64-unknown-linux-musl.tar.gz \
-            | tar -xz -C /usr/local/bin
+          wget https://github.com/orhun/git-cliff/releases/latest/download/git-cliff-x86_64-unknown-linux-musl.tar.gz
+          tar -xzf git-cliff-x86_64-unknown-linux-musl.tar.gz -C /usr/local/bin
 
       - name: Read version from config.json
         id: version
