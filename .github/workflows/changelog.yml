@@ -1,0 +1,60 @@
+name: Auto Release & Changelog
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version from config.json
+        id: version
+        run: |
+          VERSION=$(jq -r '.version' keba_p40/config.json)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Generate changelog & release notes
+        id: cliff
+        uses: orhun/git-cliff-action@v2
+        with:
+          config: |
+            [changelog]
+            header = "## v{{ version }}"
+            body = """
+            ### Changes
+            {{ commits }}
+            """
+          args: |
+            --tag v${{ steps.version.outputs.version }} \
+            --output keba_p40/CHANGELOG.md
+
+      - name: Commit changelog
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add keba_p40/CHANGELOG.md
+          git commit -m "Update changelog for version ${{ steps.version.outputs.version }}" || echo "No changes"
+          git push
+
+      - name: Create tag
+        run: |
+          git tag ${{ steps.version.outputs.version }}
+          git push origin ${{ steps.version.outputs.version }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ steps.version.outputs.version }}
+          name: "v${{ steps.version.outputs.version }}"
+          body_path: keba_p40/CHANGELOG.md
