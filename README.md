@@ -91,6 +91,9 @@ After successful installation, the following features are available:
 - PV status  
 - Temperature, voltage, and current per phase  
 - And more
+
 ![Entities Screenshot](keba_p40/entities1.png)
+
 ![Entities Screenshot](keba_p40/entities2.png)
+
 ![Entities Screenshot](keba_p40/entities3.png)
