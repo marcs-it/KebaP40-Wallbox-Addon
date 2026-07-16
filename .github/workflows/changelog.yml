@@ -53,10 +53,14 @@ jobs:
           git commit -m "Update changelog for version ${{ steps.version.outputs.version }}" || echo "No changes"
           git push
 
-      - name: Create tag
+      - name: Create tag if not exists
         run: |
-          git tag ${{ steps.version.outputs.version }}
-          git push origin ${{ steps.version.outputs.version }}
+          if git rev-parse ${{ steps.version.outputs.version }} >/dev/null 2>&1; then
+            echo "Tag already exists, skipping."
+          else
+            git tag ${{ steps.version.outputs.version }}
+            git push origin ${{ steps.version.outputs.version }}
+          fi
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
